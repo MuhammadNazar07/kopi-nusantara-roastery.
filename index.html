@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F1E9">
+  <meta name="description" content="Jelajahi biji kopi pilihan dari berbagai daerah Nusantara bersama Kopi Nusantara Roastery.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <title>Kopi Nusantara Roastery — Cerita di Setiap Seduhan</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Kopi Nusantara Roastery, beranda">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span><strong>KOPI NUSANTARA</strong><small>ROASTERY</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <button class="cart-button" id="openCart" type="button" aria-label="Buka keranjang">
+        Keranjang <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <p class="eyebrow">DARI TANAH NUSANTARA, UNTUK CANGKIR ANDA</p>
+        <h1>Temukan cerita<br><em>di setiap seduhan.</em></h1>
+        <p class="hero-text">Biji kopi pilihan dari pegunungan Indonesia, dipanggang dengan penuh perhatian untuk menemani hari-hari terbaik Anda.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#katalog">Jelajahi Kopi <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#tentang">Kenali perjalanan kami</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span><span>100% biji kopi pilihan Indonesia</span></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustrasi cangkir kopi dan biji kopi">
+        <div class="sun-disc"></div>
+        <div class="coffee-bean bean-one"></div><div class="coffee-bean bean-two"></div>
+        <div class="cup"><div class="cup-coffee"></div><div class="cup-handle"></div></div>
+        <div class="hero-stamp">ROASTED<br>WITH CARE</div>
+        <span class="art-caption">EST. 2021 · INDONESIA</span>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Keunggulan kami">
+      <div><strong>01</strong><span>Biji pilihan<br>dari petani lokal</span></div>
+      <div><strong>02</strong><span>Dipanggang segar<br>sesuai pesanan</span></div>
+      <div><strong>03</strong><span>Dikirim ke<br>seluruh Indonesia</span></div>
+    </section>
+
+    <section class="about section-pad" id="tentang">
+      <div class="about-art"><div class="about-circle">NUSANTARA<br><span>COFFEE</span></div><div class="about-leaf">✳</div></div>
+      <div class="about-copy">
+        <p class="eyebrow">TENTANG KAMI</p>
+        <h2>Merayakan kekayaan<br><em>kopi Indonesia.</em></h2>
+        <p>Kopi Nusantara Roastery lahir dari kecintaan pada karakter kopi lokal. Kami bekerja sama dengan sumber biji pilihan dari berbagai daerah, lalu menyangrainya dalam batch kecil agar karakter rasa setiap panen tetap istimewa.</p>
+        <p>Setiap kemasan membawa kisah tanah, tangan petani, dan proses panjang sebelum sampai ke cangkir Anda.</p>
+        <a class="text-link" href="#katalog">Lihat pilihan kopi <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="catalog section-pad" id="katalog">
+      <div class="section-heading">
+        <div><p class="eyebrow">PILIHAN ROASTERY</p><h2>Kopi untuk setiap <em>suasana.</em></h2></div>
+        <p>Temukan karakter rasa yang paling cocok untuk ritual minum kopi Anda.</p>
+      </div>
+      <div class="catalog-tools">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Cari nama atau daerah kopi..." autocomplete="off" aria-label="Cari produk"></label>
+        <div class="filters" id="categoryFilters" aria-label="Filter kategori">
+          <button class="filter-chip active" type="button" data-category="Semua">Semua</button>
+          <button class="filter-chip" type="button" data-category="Arabika">Arabika</button>
+          <button class="filter-chip" type="button" data-category="Robusta">Robusta</button>
+          <button class="filter-chip" type="button" data-category="House Blend">House Blend</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+    </section>
+
+    <section class="quote-band">
+      <p>“Kopi yang baik bukan sekadar rasa,<br>tetapi perjalanan yang kita nikmati.”</p>
+      <span>KOPI NUSANTARA ROASTERY</span>
+    </section>
+
+    <section class="contact section-pad" id="kontak">
+      <div><p class="eyebrow">ADA YANG INGIN DITANYAKAN?</p><h2>Obrolkan kopi<br><em>favorit Anda.</em></h2></div>
+      <div class="contact-side"><p>Butuh rekomendasi atau ingin menanyakan ketersediaan produk? Tim kami siap membantu melalui WhatsApp.</p><button class="button button-primary" id="contactWhatsApp" type="button">Hubungi via WhatsApp <span aria-hidden="true">↗</span></button></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#beranda"><span class="brand-mark">☕</span><span><strong>KOPI NUSANTARA</strong><small>ROASTERY</small></span></a>
+    <p>Merawat rasa, merayakan asal.</p>
+    <small>© <span id="year"></span> Kopi Nusantara Roastery. Dibuat dengan sepenuh hati.</small>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-modal="true" role="dialog" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">PESANAN ANDA</p><h2 id="cartTitle">Keranjang</h2></div><button class="icon-button" id="closeCart" type="button" aria-label="Tutup keranjang">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer"><div class="total-row"><span>Total</span><strong id="cartTotal">Rp0</strong></div><button class="button button-primary checkout-button" id="checkoutButton" type="button">Lanjut ke WhatsApp <span aria-hidden="true">↗</span></button><p class="fine-print">Rincian pesanan akan disiapkan di WhatsApp. Ongkir dikonfirmasi melalui chat.</p></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
