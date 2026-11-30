@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dashboard informasi dan statistik sepak bola">
+  <title>Ruang Analisis Sepak Bola</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#">⚽ Ruang Analisis</a><span class="live-label"><i></i> Dashboard statistik</span></header>
+  <main class="container">
+    <section class="hero"><div><p class="eyebrow">FOOTBALL DATA CENTER</p><h1>Data pertandingan,<br><em>dalam satu tempat.</em></h1><p class="sub">Pantau jadwal, hasil, klasemen, dan performa klub dari data kompetisi.</p></div><div class="hero-ball">⚽</div></section>
+    <section class="toolbar panel"><label for="competition">Pilih kompetisi</label><select id="competition"><option value="PL">Premier League</option><option value="PD">La Liga</option><option value="SA">Serie A</option><option value="BL1">Bundesliga</option><option value="FL1">Ligue 1</option><option value="CL">Champions League</option></select><button id="refresh">Perbarui data ↻</button><span id="updated" class="muted">Belum dimuat</span></section>
+    <div id="notice" class="notice">Untuk memuat data terbaru, selesaikan pengaturan API pada file README terlebih dahulu.</div>
+    <section class="stats-grid"><article class="stat panel"><span>Jumlah pertandingan</span><strong id="matchCount">—</strong><small>Dalam respons kompetisi</small></article><article class="stat panel"><span>Sudah selesai</span><strong id="finishedCount">—</strong><small>Pertandingan berstatus selesai</small></article><article class="stat panel"><span>Akan datang</span><strong id="upcomingCount">—</strong><small>Jadwal berikutnya</small></article></section>
+    <section class="content-grid"><article class="panel"><div class="section-head"><div><p class="eyebrow">FIXTURES & RESULTS</p><h2>Jadwal dan hasil</h2></div><span class="tag">Terbaru dari API</span></div><div id="matches" class="match-list"><div class="empty">Data pertandingan akan muncul di sini.</div></div></article>
+    <article class="panel"><div class="section-head"><div><p class="eyebrow">LEAGUE TABLE</p><h2>Klasemen</h2></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Klub</th><th>Main</th><th>SG</th><th>Pts</th></tr></thead><tbody id="standings"><tr><td colspan="5" class="empty">Klasemen belum dimuat.</td></tr></tbody></table></div></article></section>
+    <section class="panel form-panel"><div class="section-head"><div><p class="eyebrow">TEAM FORM</p><h2>Performa lima pertandingan klub</h2></div></div><div class="form-controls"><input id="teamId" type="number" min="1" placeholder="Masukkan ID klub (contoh: 57)"><button id="teamSearch">Lihat performa</button></div><div id="teamForm" class="team-form muted">Masukkan ID klub untuk melihat lima pertandingan terakhir.</div></section>
+    <footer>Data untuk informasi dan pembelajaran. Statistik bergantung pada cakupan dan pembaruan penyedia API.</footer>
+  </main><script src="app.js"></script>
+</body></html>
