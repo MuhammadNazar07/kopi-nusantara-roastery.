@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Alat analisis sepak bola untuk estimasi gol dan peluang menang, seri, atau kalah.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:">
+<title>RuangAnalisis — Prediksi Pertandingan</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">RA <span>RUANGANALISIS</span></a><span class="top-label">FOOTBALL MATCH LAB</span></header>
+<main>
+<section class="hero"><p class="eyebrow">FOOTBALL INTELLIGENCE</p><h1>Analisis pertandingan.<br><em>Ukur peluangnya.</em></h1><p class="intro">Masukkan statistik dasar kedua tim untuk menghitung estimasi gol, peluang menang/seri/kalah, dan skor yang paling mungkin.</p></section>
+<section class="panel">
+<div class="panel-title"><div><p class="eyebrow">MATCH SETUP</p><h2>Data kedua tim</h2></div><span class="pill">INPUT MANUAL</span></div>
+<div class="teams">
+<div class="team-input"><h3><span class="dot home"></span> Tim kandang</h3><label>Nama tim<input id="homeName" maxlength="35" value="Tim Kandang"></label><div class="fields"><label>Rata-rata gol cetak / laga<input id="homeFor" type="number" min="0" max="6" step=".1" value="1.8"></label><label>Rata-rata gol kebobolan / laga<input id="homeAgainst" type="number" min="0" max="6" step=".1" value="1.0"></label></div><label>Performa 5 laga terakhir<select id="homeForm"><option value="1.08">Bagus (3–5 menang)</option><option value="1" selected>Normal (2 menang)</option><option value=".9">Kurang bagus (0–1 menang)</option></select></label></div>
+<div class="vs">VS</div>
+<div class="team-input"><h3><span class="dot away"></span> Tim tandang</h3><label>Nama tim<input id="awayName" maxlength="35" value="Tim Tandang"></label><div class="fields"><label>Rata-rata gol cetak / laga<input id="awayFor" type="number" min="0" max="6" step=".1" value="1.3"></label><label>Rata-rata gol kebobolan / laga<input id="awayAgainst" type="number" min="0" max="6" step=".1" value="1.4"></label></div><label>Performa 5 laga terakhir<select id="awayForm"><option value="1.08">Bagus (3–5 menang)</option><option value="1" selected>Normal (2 menang)</option><option value=".9">Kurang bagus (0–1 menang)</option></select></label></div>
+</div>
+<p class="hint">Gunakan rata-rata dari beberapa pertandingan terakhir dengan jumlah laga yang sama untuk kedua tim.</p>
+<button id="analyze" class="primary">Analisis pertandingan <span>→</span></button>
+<p id="error" class="error" role="alert" aria-live="polite"></p>
+</section>
+<section id="results" class="results" hidden>
+<div class="panel result-head"><div><p class="eyebrow">HASIL ANALISIS</p><h2 id="fixture">Tim Kandang vs Tim Tandang</h2></div><span class="pill green-pill">ESTIMASI MODEL</span></div>
+<div class="result-grid">
+<article class="result-card"><p class="eyebrow">ESTIMASI GOL</p><div class="goal-score"><div><strong id="homeGoals">1.5</strong><small id="homeGoalName">Kandang</small></div><b>:</b><div><strong id="awayGoals">1.0</strong><small id="awayGoalName">Tandang</small></div></div><p class="muted">Perkiraan gol masing-masing tim, bukan skor pasti.</p></article>
+<article class="result-card winner-card"><p class="eyebrow">PELUANG HASIL</p><div class="prob-row"><div><strong id="homeWin">0%</strong><small id="homeWinName">Kandang menang</small></div><div><strong id="draw">0%</strong><small>Seri</small></div><div><strong id="awayWin">0%</strong><small id="awayWinName">Tandang menang</small></div></div><div class="prob-bar"><i id="homeBar"></i><i id="drawBar"></i><i id="awayBar"></i></div><p class="muted">Persentase dihitung dari distribusi skor Poisson sederhana.</p></article>
+</div>
+<div class="panel verdict"><p class="eyebrow">KESIMPULAN MODEL</p><h2 id="verdictTitle">Hasil analisis</h2><p id="verdictText"></p><div class="scoreline"><span>Skor paling mungkin</span><strong id="likelyScore">1 – 0</strong></div></div>
+<div class="panel breakdown"><div class="panel-title"><div><p class="eyebrow">GOAL OUTLOOK</p><h2>Gambaran jumlah gol</h2></div></div><div class="outlook"><div><span>Potensi total gol</span><strong id="totalGoals">2.5</strong></div><div><span>Peluang kedua tim mencetak gol</span><strong id="btts">—</strong></div><div><span>Peluang total gol di atas 2.5</span><strong id="over25">—</strong></div></div></div>
+</section>
+<section class="panel method"><p class="eyebrow">CARA KERJA</p><h2>Bagaimana analisis dibuat?</h2><p>Estimasi gol menggabungkan rata-rata gol cetak tim dengan rata-rata kebobolan lawan, lalu disesuaikan ringan dengan faktor kandang dan pilihan performa 5 laga. Model Poisson mengubah estimasi tersebut menjadi peluang skor dan hasil pertandingan.</p><p class="warning">Penting: ini alat bantu belajar berbasis input manual, bukan prediksi pasti. Model tidak otomatis mengetahui cedera, susunan pemain, jadwal padat, kualitas lawan, atau berita terbaru. Jangan jadikan persentase sebagai jaminan hasil.</p></section>
+<footer>RUANGANALISIS · ANALISIS SEPAK BOLA · Hasil bergantung pada data yang dimasukkan.</footer>
+</main>
+</body></html>
